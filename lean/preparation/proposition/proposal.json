@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every finite poset \\(P\\) and every \\(x\\in P\\)",
+      "id": "finite-poset-and-mark",
+      "lean_fragment": "  ∀ (P : Type*) [Fintype P] [PartialOrder P] (x : P),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\mathcal{O}(P)=\\{z\\in[0,1]^P:\\ z(y)\\le z(y')\\text{ whenever }y<y'\\}.\n\\]",
+      "id": "full-order-polytope",
+      "lean_fragment": "def AiresKahnVariance.polytope (P : Type*) [PartialOrder P] : Set (P → ℝ) :=\n  {z | Monotone z ∧ ∀ y, z y ∈ Set.Icc 0 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Draw \\(F\\) from normalized Lebesgue measure on the full order polytope\n\\[\n\\mathcal{O}(P)=\\{z\\in[0,1]^P:\\ z(y)\\le z(y')\\text{ whenever }y<y'\\}.\n\\]",
+      "id": "normalized-volume",
+      "lean_fragment": "noncomputable def AiresKahnVariance.uniformVolume (P : Type*) [Fintype P] [PartialOrder P] :\n    Measure (P → ℝ) :=\n  let K := AiresKahnVariance.polytope P\n  (volume K)⁻¹ • volume.restrict K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(H(x)=\\mathbb{E}[F(x)]\\).",
+      "id": "coordinate-mean",
+      "lean_fragment": "    let μ := AiresKahnVariance.uniformVolume P\n    let H := ∫ z, z x ∂μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For strict predecessors and successors of \\(x\\), let \\(Q(x)=\\max_{y<x}F(y)\\) and \\(R(x)=\\min_{y>x}F(y)\\), with \\(Q(x)=0\\) if \\(x\\) has no strict predecessor and \\(R(x)=1\\) if it has no strict successor.",
+      "id": "strict-window-endpoints",
+      "lean_fragment": "noncomputable def AiresKahnVariance.lower {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) (z : P → ℝ) : ℝ := by\n  classical\n  exact (Finset.univ : Finset (Option {y : P // y < x})).sup'\n    ⟨none, Finset.mem_univ _⟩\n    (fun\n      | none => 0\n      | some y => z y.val)\n\n/-- The minimum strict successor coordinate with the default 1. -/\nnoncomputable def AiresKahnVariance.upper {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) (z : P → ℝ) : ℝ := by\n  classical\n  exact (Finset.univ : Finset (Option {y : P // x < y})).inf'\n    ⟨none, Finset.mem_univ _⟩\n    (fun\n      | none => 1\n      | some y => z y.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\operatorname{Win}(x)=\\mathbb{E}[R(x)-Q(x)]\\) under the same law.",
+      "id": "expected-window-length",
+      "lean_fragment": "noncomputable def AiresKahnVariance.window {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) (z : P → ℝ) : ℝ :=\n  AiresKahnVariance.upper x z - AiresKahnVariance.lower x z\n\n/-- Aires and Kahn, Conjecture 12.8, equation (66). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type*) [Fintype P] [PartialOrder P] (x : P),\n    let μ := AiresKahnVariance.uniformVolume P\n    let H := ∫ z, z x ∂μ\n    let W := ∫ z, AiresKahnVariance.window x z ∂μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every finite poset \\(P\\) and every \\(x\\in P\\),\n\\[\n\\operatorname{Var}(F(x))\\le\n\\frac{\\operatorname{Win}(x)H(x)(1-H(x))}{2+\\operatorname{Win}(x)}.\n\\]",
+      "id": "variance-bound",
+      "lean_fragment": "  ∀ (P : Type*) [Fintype P] [PartialOrder P] (x : P),\n    let μ := AiresKahnVariance.uniformVolume P\n    let H := ∫ z, z x ∂μ\n    let W := ∫ z, AiresKahnVariance.window x z ∂μ\n    ProbabilityTheory.variance (fun z => z x) μ ≤ W * H * (1 - H) / (2 + W)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ccbac4be516d923a4d1a8f5b6bb709961ba31451",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents every finite poset as a finite partially ordered type and uses normalized restricted volume and finite endpoint extrema to state the full variance inequality in equation (66).",
+      "credit": "Max Aires and Jeff Kahn presented the conjecture in arXiv:2509.11549v1 on 15 September 2025. TrureTuring supplied the separately cited formal proof of the full inequality at the pinned revision.",
+      "motivation": "The order polytope models a random linear extension through ordered continuous coordinates. Conjecture 12.8 asks how the expected interval available for a marked coordinate controls its variance.",
+      "statement": "Prove that for every finite poset \\(P\\) and every \\(x\\in P\\),\n\\[\n\\operatorname{Var}(F(x))\\le\n\\frac{\\operatorname{Win}(x)H(x)(1-H(x))}{2+\\operatorname{Win}(x)}.\n\\]",
+      "title": "Aires–Kahn Conjecture 12.8 on order-polytope variance"
+    },
+    "zh": {
+      "contribution": "Lean 目标对有限偏序类型及其指定元素作全称量化，用归一化限制体积和有限端点极值刻画式 (66) 的完整方差上界。",
+      "credit": "Max Aires 与 Jeff Kahn 在 2025 年 9 月 15 日的 arXiv:2509.11549v1 提出该猜想。TrureTuring 在另行引用的固定提交中给出了完整不等式的形式化证明。",
+      "motivation": "随机线性扩张可以通过序多面体上的连续坐标表示。猜想 12.8 询问指定坐标的可插入区间的期望长度能在多大程度上控制该坐标的方差。",
+      "statement": "证明对每个有限偏序集 \\(P\\) 及任意 \\(x\\in P\\)，都有\n\\[\n\\operatorname{Var}(F(x))\\le\n\\frac{\\operatorname{Win}(x)H(x)(1-H(x))}{2+\\operatorname{Win}(x)}.\n\\]",
+      "title": "序多面体坐标的方差界（Aires–Kahn 猜想 12.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041123-1A33-AiresKahnOrderPolytopeVariance",
+  "review_scope": {
+    "boundary_cases": "Either strict neighbor set can be empty. The option extrema include zero below and one above, so minimal, maximal and isolated elements retain their original meanings. An empty P supplies no marked element.",
+    "correspondence": {
+      "conclusion": "The target bounds the variance of the marked coordinate above by the expected window times the mean times one minus the mean, divided by two plus the expected window, with the weak inequality in (66).",
+      "correspondence": "On the unit cube monotonicity is equivalent to the paper’s strict-index implication by reflexivity in the equal-index case. Including zero and one in the extrema implements their empty-set conventions without changing any nonempty extremum on the support.",
+      "definitions": "The target normalizes product Lebesgue volume restricted to the full monotone unit cube. The mean and the expected window are integrals under that same probability measure, with the endpoints given by strict predecessor and successor extrema.",
+      "hypotheses": "The sole mathematical inputs are a finite poset and an element of it, as in §1 and the universal wording of Conjecture 12.8. The typeclass arguments encode finiteness and partial order.",
+      "reviewer": "site-review-e2gf33cBSmAlziPVsz5fa0M-CykhBlgVZSWA_YMocj4",
+      "scope": "The frozen proposition is the all-posets inequality (66). The series-parallel result and sufficient condition for equality are contextual statements in the paper, and the minimal-element bound is a specialization using (21).",
+      "source_statement": "Aires and Kahn, arXiv:2509.11549v1, §12, p. 23, Conjecture 12.8 and equation (66). The definitions are in §3, p. 8, especially equations (17) through (21)."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for finite extrema, product volume, restriction, integration and variance. The separately pinned TrureTuring theorem is used in the proof submission and does not occur in the target.",
+    "domains": "The target quantifies over a finite partially ordered type P, a mark x in P and real-valued coordinate functions indexed by P. The measure lives on the full finite product with support in the order polytope.",
+    "nonvacuity": "The simplex associated to any linear extension gives positive volume by (15)–(16), and the unit cube gives a finite upper bound. A singleton poset gives the uniform law on the unit interval with window length one.",
+    "preparer": "site-publication-ccbac4be516d923a4d1a8f5b6bb709961ba31451",
+    "reviewer": "site-review-e2gf33cBSmAlziPVsz5fa0M-CykhBlgVZSWA_YMocj4",
+    "source_sha256": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996",
+    "target_digest": "6d31643cf0005e43f6c57357702bab54b27002f5d23c5eaa612833b791bccbc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Max Aires",
+      "Jeff Kahn"
+    ],
+    "locator": "§12, Conjecture 12.8, equation (66), printed and PDF p. 23. See §3, p. 8, for the order polytope and equations (17)–(21).",
+    "path": "README.md",
+    "prior_credit": "Aires and Kahn posed the full bound as Conjecture 12.8. The preceding paragraph states the series-parallel case and a sufficient condition for equality. The cited TrureTuring theorem proves the full bound in Lean.",
+    "revision": "ccbac4be516d923a4d1a8f5b6bb709961ba31451",
+    "sha256": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996"
+  },
+  "source_digest": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996",
+  "sources": {
+    "README.md": {
+      "sha256": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\n/-- Monotone points of the unit cube, as in the definition of the order polytope. -/\ndef AiresKahnVariance.polytope (P : Type*) [PartialOrder P] : Set (P → ℝ) :=\n  {z | Monotone z ∧ ∀ y, z y ∈ Set.Icc 0 1}\n\n/-- The law obtained by normalizing volume on the full order polytope. -/\nnoncomputable def AiresKahnVariance.uniformVolume (P : Type*) [Fintype P] [PartialOrder P] :\n    Measure (P → ℝ) :=\n  let K := AiresKahnVariance.polytope P\n  (volume K)⁻¹ • volume.restrict K\n\n/-- The maximum strict predecessor coordinate with the default 0. -/\nnoncomputable def AiresKahnVariance.lower {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) (z : P → ℝ) : ℝ := by\n  classical\n  exact (Finset.univ : Finset (Option {y : P // y < x})).sup'\n    ⟨none, Finset.mem_univ _⟩\n    (fun\n      | none => 0\n      | some y => z y.val)\n\n/-- The minimum strict successor coordinate with the default 1. -/\nnoncomputable def AiresKahnVariance.upper {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) (z : P → ℝ) : ℝ := by\n  classical\n  exact (Finset.univ : Finset (Option {y : P // x < y})).inf'\n    ⟨none, Finset.mem_univ _⟩\n    (fun\n      | none => 1\n      | some y => z y.val)\n\nnoncomputable def AiresKahnVariance.window {P : Type*} [Fintype P] [PartialOrder P]\n    (x : P) (z : P → ℝ) : ℝ :=\n  AiresKahnVariance.upper x z - AiresKahnVariance.lower x z\n\n/-- Aires and Kahn, Conjecture 12.8, equation (66). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type*) [Fintype P] [PartialOrder P] (x : P),\n    let μ := AiresKahnVariance.uniformVolume P\n    let H := ∫ z, z x ∂μ\n    let W := ∫ z, AiresKahnVariance.window x z ∂μ\n    ProbabilityTheory.variance (fun z => z x) μ ≤ W * H * (1 - H) / (2 + W)\n",
+    "state": "preparing",
+    "target_digest": "6d31643cf0005e43f6c57357702bab54b27002f5d23c5eaa612833b791bccbc9"
+  },
+  "target_id": "proposition"
+}
