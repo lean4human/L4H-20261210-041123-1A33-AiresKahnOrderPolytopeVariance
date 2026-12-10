@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inner binder has no inhabitant when P is empty. When P is inhabited, a mark is allowed at every position, including isolated, minimal and maximal elements.",
+      "clause": "finite-poset-and-mark",
+      "conclusion": "The displayed comparison is a proposition for each bound pair (P, x), so proof of the target proves precisely the universal statement in Conjecture 12.8.",
+      "definitions": "A Fintype instance expresses finite cardinality and a PartialOrder instance expresses the poset relation, including reflexivity, antisymmetry and transitivity.",
+      "dependencies": "The typeclass encoding of the domain uses the standard Mathlib finite type and partial order interfaces. The bibliography fixes the meaning of the paper’s P and x.",
+      "hypotheses": "The type and mark binders carry the full hypotheses. The conjecture imposes no assumption on width, comparability of the mark or series-parallel structure.",
+      "nonvacuity": "An inhabited one-element finite poset provides an actual mark and a full interval as its polytope, so the domain includes a nontrivial probability example.",
+      "quantifiers": "The paper’s “For any P and x” refers to an arbitrary finite poset P and a mark x in P. The outer universal binders have that order in Lean.",
+      "scope_and_credit": "Aires and Kahn pose this universal statement in v1. The same universal quantification is used in the later TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cube endpoints and coordinate ties belong to the closed polytope. Incomparable pairs impose no extra order inequality on their coordinates.",
+      "clause": "full-order-polytope",
+      "conclusion": "The set defined by Monotone z and membership in each closed unit interval is the full order polytope in §3, with all coordinates indexed by P.",
+      "definitions": "The paper uses z(y) ≤ z(y′) for strict comparisons y < y′. Lean Monotone imposes it for y ≤ y′, including the trivial comparison of a coordinate with itself.",
+      "dependencies": "The Lean encoding uses the function space P → ℝ and Mathlib’s Monotone and Set.Icc. No order extension is chosen in the definition.",
+      "hypotheses": "Each coordinate lies in the closed real interval from zero to one. The partial order on P supplies exactly the comparison relation used by the paper.",
+      "nonvacuity": "The simplex for any linear extension sits inside the set and has positive volume for a finite poset, as in (15) and (16).",
+      "quantifiers": "The constraint is over every comparable ordered pair of elements of P, and the cube membership condition quantifies over every coordinate y.",
+      "scope_and_credit": "The set is the order polytope as introduced in §3 of the authors’ v1 paper. The coordinate law below takes its volume in the original ambient space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density covers the closed polytope, including the boundaries of its linear-extension simplices. These boundaries do not affect normalized volume.",
+      "clause": "normalized-volume",
+      "conclusion": "Restriction and scaling give a probability measure supported on K, and that measure supplies the mean, expected window and variance in the conclusion.",
+      "definitions": "The target restricts product volume to the full order polytope K and scales by the reciprocal of volume K, which is the uniform law described in §3.",
+      "dependencies": "Mathlib volume on the finite product, Measure.restrict and measure scalar multiplication express the sampling rule in the frozen target.",
+      "hypotheses": "The finite product admits the required real volume and the set is described by finitely many closed coordinate inequalities. Its volume is positive and finite.",
+      "nonvacuity": "Equation (16) gives positive volume because a finite poset has a linear extension. Containment in the unit cube gives volume at most one.",
+      "quantifiers": "The same normalized law is defined for each finite poset P and used for every choice of its marked element x.",
+      "scope_and_credit": "The paper samples uniformly from the full order polytope in §3. The source clause does not select a single simplex or sample independently in the whole cube.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed cube allows endpoint coordinate values. The expectation remains defined for minimal, maximal and isolated marked elements.",
+      "clause": "coordinate-mean",
+      "conclusion": "The variable H in the Lean bound denotes precisely the mean of the same coordinate whose variance is on the left of (66).",
+      "definitions": "The paper’s H(x) is the expectation of F(x). The integral of z ↦ z x gives that expectation directly, as in equation (17).",
+      "dependencies": "The mean is the Mathlib real integral under μ from the target. The identity relating it to discrete average rank in (17) is explanatory background.",
+      "hypotheses": "The coordinate is measurable and bounded between zero and one on the support, so its expectation is finite under the normalized law.",
+      "nonvacuity": "For the one-element poset the coordinate has the unit-interval uniform law and hence mean one half, a case admitted by the binder.",
+      "quantifiers": "For each bound mark x the target integrates its coordinate evaluation over points z of the same order polytope law.",
+      "scope_and_credit": "The continuous mean belongs to the authors’ equation (17). The target uses their continuous variable F rather than converting the conjecture to discrete rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a strict predecessor or successor is absent, the option enumeration leaves the corresponding default zero or one as its only value.",
+      "clause": "strict-window-endpoints",
+      "conclusion": "Under the stated law the two Lean endpoint functions agree with Q and R from equation (18), including each default convention.",
+      "definitions": "The lower value is the maximum of the strict predecessor coordinates and zero, while the upper value is the minimum of the strict successor coordinates and one.",
+      "dependencies": "Finset.univ over the optional finite subtype makes the index nonempty. Finset.sup′ and Finset.inf′ compute its real extrema.",
+      "hypotheses": "On the support, every coordinate is in the unit interval and respects the poset order, which makes each extra endpoint redundant when the corresponding index set is inhabited.",
+      "nonvacuity": "An isolated mark has endpoints zero and one. A mark in a chain can have strict neighbors, so both the default and nonempty branches occur within the quantified domain.",
+      "quantifiers": "The extrema quantify over the full sets of strict predecessors y < x and strict successors x < y of each mark.",
+      "scope_and_credit": "The strict inequalities and defaults are from the authors’ definition in (18). These coordinates set the interval for the original marked element.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton or any isolated mark has interval length one, and a point on a tie boundary may have zero length without changing the definition of the expectation.",
+      "clause": "expected-window-length",
+      "conclusion": "The target W corresponds to the capitalized continuous Win(x) in (19), and it occurs both in the numerator and in the denominator of (66).",
+      "definitions": "AiresKahnVariance.window is upper minus lower, as in R(x) − Q(x). The W binding integrates that pointwise length.",
+      "dependencies": "The integral uses the same μ as the coordinate mean and variance. Equation (19) also relates it to the discrete window without requiring a discrete construction for this target.",
+      "hypotheses": "On the support the lower endpoint is at most the marked coordinate and the upper endpoint is at least it. The length is therefore measurable and bounded between zero and one.",
+      "nonvacuity": "On the interior of any linear-extension simplex, strict coordinate gaps and the cube endpoint gaps give a positive interval for each mark.",
+      "quantifiers": "For every mark, the expectation ranges over all points under the normalized full-polytope law used for F.",
+      "scope_and_credit": "Equation (19) specifies the expected length in the original sampling law. A projection onto deletion coordinates can be used in a proof if it preserves that law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes equality. Minimal marks are covered via Q = 0, and their displayed special case follows from H = W/2 in equation (21).",
+      "clause": "variance-bound",
+      "conclusion": "The relation is ≤. The numerator is W times H times (1 − H), and the entire product is divided by (2 + W), exactly as displayed in (66).",
+      "definitions": "The left side is Mathlib variance of coordinate evaluation under μ. The right side uses the mean H and the expected window length W under μ.",
+      "dependencies": "The target uses Mathlib variance and integral definitions. TrureTuring’s fixed declaration gives the same comparison, with the candidate proof identifying its law and endpoints.",
+      "hypotheses": "On the support the coordinate and window length are bounded. This gives finite moments and W ≥ 0, so the denominator 2 + W is positive without an added premise.",
+      "nonvacuity": "For a singleton W = 1 and H = 1/2, so the right side is 1/12, the variance of the uniform coordinate on the unit interval.",
+      "quantifiers": "The final inequality holds for each finite poset and every mark, as quantified at the beginning of the target and in the statement of Conjecture 12.8.",
+      "scope_and_credit": "Aires and Kahn conjecture the unrestricted bound in v1 while stating a series-parallel case and sufficient equality condition. The cited TrureTuring theorem supplies the full proof direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d825c56c55d519c3f19444474ecf3ecebb5520002b509e41a4b9fd7bcbe77560",
+  "repository": "lean4human/L4H-20261210-041123-1A33-AiresKahnOrderPolytopeVariance",
+  "reviewer_operation": "site-review-e2gf33cBSmAlziPVsz5fa0M-CykhBlgVZSWA_YMocj4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the entirety of Conjecture 12.8, equation (66), with the finite poset and marked element, normalized law of F, mean in (17), endpoints and defaults in (18), and expected length in (19). The Lean target binds the same data and retains the exact variance comparison. The minimal-element display on p. 23 follows from (66) using H = Win/2 in (21), which resolves the reversed identity in the aside. The paper’s series-parallel and equality remarks provide context and do not restrict the all-posets statement.",
+  "source_digest": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996",
+  "target_id": "proposition"
+}
