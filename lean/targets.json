@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041123-1A33-AiresKahnOrderPolytopeVariance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every finite poset \\(P\\) and every \\(x\\in P\\),\n\\[\n\\operatorname{Var}(F(x))\\le\n\\frac{\\operatorname{Win}(x)H(x)(1-H(x))}{2+\\operatorname{Win}(x)}.\n\\]",
+          "title": "Aires–Kahn Conjecture 12.8 on order-polytope variance",
+          "value": "The bound controls continuous rank variance using the mean rank and the expected available interval when the other coordinates are held fixed. It sharpens the upper bound sought in Conjecture 3.1 and attains equality in the cases identified by the authors."
+        },
+        "zh": {
+          "statement": "证明对每个有限偏序集 \\(P\\) 及任意 \\(x\\in P\\)，都有\n\\[\n\\operatorname{Var}(F(x))\\le\n\\frac{\\operatorname{Win}(x)H(x)(1-H(x))}{2+\\operatorname{Win}(x)}.\n\\]",
+          "title": "序多面体坐标的方差界（Aires–Kahn 猜想 12.8）",
+          "value": "这个界用连续秩的均值与可插入区间的期望长度控制秩的方差。可插入区间由其余坐标确定。该界细化了猜想 3.1 所求的上界，并在作者指出的情形取等号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Max Aires",
+          "Jeff Kahn"
+        ],
+        "locator": "§12, Conjecture 12.8, equation (66), printed and PDF p. 23. See §3, p. 8, for the order polytope and equations (17)–(21).",
+        "path": "README.md",
+        "prior_credit": "Aires and Kahn posed the full bound as Conjecture 12.8. The preceding paragraph states the series-parallel case and a sufficient condition for equality. The cited TrureTuring theorem proves the full bound in Lean.",
+        "revision": "ccbac4be516d923a4d1a8f5b6bb709961ba31451",
+        "sha256": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996"
+      },
+      "state": "preparing",
+      "target_digest": "6d31643cf0005e43f6c57357702bab54b27002f5d23c5eaa612833b791bccbc9"
+    }
+  }
 }
