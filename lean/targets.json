@@ -24,6 +24,30 @@
           "value": "这个界用连续秩的均值与可插入区间的期望长度控制秩的方差。可插入区间由其余坐标确定。该界细化了猜想 3.1 所求的上界，并在作者指出的情形取等号。"
         }
       },
+      "review": {
+        "boundary_cases": "Either strict neighbor set can be empty. The option extrema include zero below and one above, so minimal, maximal and isolated elements retain their original meanings. An empty P supplies no marked element.",
+        "correspondence": {
+          "conclusion": "The target bounds the variance of the marked coordinate above by the expected window times the mean times one minus the mean, divided by two plus the expected window, with the weak inequality in (66).",
+          "correspondence": "On the unit cube monotonicity is equivalent to the paper’s strict-index implication by reflexivity in the equal-index case. Including zero and one in the extrema implements their empty-set conventions without changing any nonempty extremum on the support.",
+          "definitions": "The target normalizes product Lebesgue volume restricted to the full monotone unit cube. The mean and the expected window are integrals under that same probability measure, with the endpoints given by strict predecessor and successor extrema.",
+          "hypotheses": "The sole mathematical inputs are a finite poset and an element of it, as in §1 and the universal wording of Conjecture 12.8. The typeclass arguments encode finiteness and partial order.",
+          "reviewer": "site-review-e2gf33cBSmAlziPVsz5fa0M-CykhBlgVZSWA_YMocj4",
+          "scope": "The frozen proposition is the all-posets inequality (66). The series-parallel result and sufficient condition for equality are contextual statements in the paper, and the minimal-element bound is a specialization using (21).",
+          "source_statement": "Aires and Kahn, arXiv:2509.11549v1, §12, p. 23, Conjecture 12.8 and equation (66). The definitions are in §3, p. 8, especially equations (17) through (21)."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for finite extrema, product volume, restriction, integration and variance. The separately pinned TrureTuring theorem is used in the proof submission and does not occur in the target.",
+        "domains": "The target quantifies over a finite partially ordered type P, a mark x in P and real-valued coordinate functions indexed by P. The measure lives on the full finite product with support in the order polytope.",
+        "evidence": {
+          "audit_sha256": "2f74cc7ac5930123d424818fe804709d8f87fd9c34bf3672ab338c27a1d35cea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d825c56c55d519c3f19444474ecf3ecebb5520002b509e41a4b9fd7bcbe77560"
+        },
+        "nonvacuity": "The simplex associated to any linear extension gives positive volume by (15)–(16), and the unit cube gives a finite upper bound. A singleton poset gives the uniform law on the unit interval with window length one.",
+        "preparer": "site-publication-ccbac4be516d923a4d1a8f5b6bb709961ba31451",
+        "reviewer": "site-review-e2gf33cBSmAlziPVsz5fa0M-CykhBlgVZSWA_YMocj4",
+        "source_sha256": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996",
+        "target_digest": "6d31643cf0005e43f6c57357702bab54b27002f5d23c5eaa612833b791bccbc9"
+      },
       "source": {
         "authors": [
           "Max Aires",
@@ -35,7 +59,7 @@
         "revision": "ccbac4be516d923a4d1a8f5b6bb709961ba31451",
         "sha256": "06c6a2baf039d7dda3c092b253c49708cb95dfad37abc17fc7435d665ec08996"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d31643cf0005e43f6c57357702bab54b27002f5d23c5eaa612833b791bccbc9"
     }
   }
