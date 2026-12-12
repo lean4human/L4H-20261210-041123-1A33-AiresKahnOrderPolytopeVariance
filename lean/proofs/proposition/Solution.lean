@@ -10,15 +10,24 @@ private theorem lower_eq_insertionLower {P : Type*} [Fintype P] [PartialOrder P]
   classical
   have bounds (t : ℝ) : AiresKahnVariance.lower x z ≤ t ↔
       0 ≤ t ∧ ∀ y : P, y < x → z y ≤ t := by
-    unfold AiresKahnVariance.lower
-    rw [Finset.sup'_le_iff]
+    let value : Option {y : P // y < x} → ℝ := fun
+      | none => 0
+      | some y => z y.val
+    change (Finset.univ : Finset (Option {y : P // y < x})).sup'
+      ⟨none, Finset.mem_univ _⟩ value ≤ t ↔ _
     constructor
     · intro h
-      exact ⟨h none (Finset.mem_univ _),
-        fun y hy => h (some ⟨y, hy⟩) (Finset.mem_univ _)⟩
-    · rintro ⟨hzero, hpred⟩ (y | y) _
-      · exact hzero
-      · exact hpred y.val y.property
+      refine ⟨?_, ?_⟩
+      · exact (Finset.le_sup' (s := Finset.univ) value (Finset.mem_univ none)).trans h
+      · intro y hy
+        exact (Finset.le_sup' (s := Finset.univ) value
+          (Finset.mem_univ (some ⟨y, hy⟩))).trans h
+    · rintro ⟨hzero, hpred⟩
+      apply Finset.sup'_le
+      intro i _
+      cases i with
+      | none => exact hzero
+      | some y => exact hpred y.val y.property
   have compare (t : ℝ) : AiresKahnVariance.lower x z ≤ t ↔
       AiresKahn.insertionLower x (fun i => z i.val) ≤ t := by
     rw [bounds, AiresKahn.insertionLower_le_iff]
@@ -36,17 +45,24 @@ private theorem upper_eq_insertionUpper {P : Type*} [Fintype P] [PartialOrder P]
   classical
   have bounds (t : ℝ) : t ≤ AiresKahnVariance.upper x z ↔
       t ≤ 1 ∧ ∀ y : P, x < y → t ≤ z y := by
-    unfold AiresKahnVariance.upper
+    let value : Option {y : P // x < y} → ℝ := fun
+      | none => 1
+      | some y => z y.val
+    change t ≤ (Finset.univ : Finset (Option {y : P // x < y})).inf'
+      ⟨none, Finset.mem_univ _⟩ value ↔ _
     constructor
     · intro h
-      refine ⟨h.trans (Finset.inf'_le (s := Finset.univ) _ (Finset.mem_univ none)), ?_⟩
-      intro y hy
-      exact h.trans (Finset.inf'_le (s := Finset.univ) _ (Finset.mem_univ (some ⟨y, hy⟩)))
+      refine ⟨?_, ?_⟩
+      · exact h.trans (Finset.inf'_le (s := Finset.univ) value (Finset.mem_univ none))
+      · intro y hy
+        exact h.trans (Finset.inf'_le (s := Finset.univ) value
+          (Finset.mem_univ (some ⟨y, hy⟩)))
     · rintro ⟨hone, hsucc⟩
       apply Finset.le_inf'
-      rintro (y | y) _
-      · exact hone
-      · exact hsucc y.val y.property
+      intro i _
+      cases i with
+      | none => exact hone
+      | some y => exact hsucc y.val y.property
   have compare (t : ℝ) : t ≤ AiresKahnVariance.upper x z ↔
       t ≤ AiresKahn.insertionUpper x (fun i => z i.val) := by
     rw [bounds, AiresKahn.le_insertionUpper_iff]
